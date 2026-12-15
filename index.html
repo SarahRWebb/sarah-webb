@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarah Webb, campaign and project manager</title>
+<meta name="description" content="Sarah Webb takes campaigns from brief to results for brands like Harrods, John Lewis, Nestlé and Virgin Atlantic. Next: launches for a fashion or beauty brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="sarah.webp">
+<style>
+  /* Bubblegum (ground), Berry (ink), Chartreuse (accent: Berry's hue 350 turned 135°). Metals and fabrics are shades of these. */
+  :root {
+    --gum: oklch(0.87 0.085 355);
+    --gum-hi: oklch(0.95 0.035 355);
+    --gum-lo: oklch(0.78 0.12 355);
+    --hot: oklch(0.62 0.23 358);
+    --hot-dark: oklch(0.55 0.22 358);
+    --berry: oklch(0.27 0.09 350);
+    --lime: oklch(0.91 0.19 122);
+    --metal: linear-gradient(135deg, oklch(0.93 0.04 40) 0%, oklch(0.74 0.08 25) 22%, oklch(0.96 0.03 50) 40%, oklch(0.68 0.09 20) 62%, oklch(0.9 0.05 35) 82%, oklch(0.72 0.08 25) 100%);
+    --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+    --serif: "Instrument Serif", Didot, Georgia, serif;
+    --sans: "Hanken Grotesk", system-ui, sans-serif;
+    --pop: cubic-bezier(.34, 1.56, .64, 1);
+    --out: cubic-bezier(.2, .9, .1, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* quilted satin, like a quilted handbag: shading and stitches only, so it takes the colour of whichever section is showing */
+  body { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.5' cy='.42' r='.62'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='.06'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.09'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23p)'%3E%3Cpath d='M38 0 76 38 38 76 0 38z'/%3E%3Cpath d='M0-38 38 0 0 38-38 0z'/%3E%3Cpath d='M76-38 114 0 76 38 38 0z'/%3E%3Cpath d='M0 38 38 76 0 114-38 76z'/%3E%3Cpath d='M76 38 114 76 76 114 38 76z'/%3E%3C/g%3E%3Cpath d='M0 38 38 0 76 38 38 76z' fill='none' stroke='%23000' stroke-opacity='.16' stroke-width='1' stroke-dasharray='3 3'/%3E%3Cpath d='M0 39 38 1 76 39 38 77z' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='1' stroke-dasharray='3 3'/%3E%3C/svg%3E") 0 0 / 76px 76px, var(--bg, var(--gum)); color: var(--fg, var(--berry)); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .16; mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1280px, 100% - 2 * clamp(20px, 5vw, 64px)); margin-inline: auto; }
+  .kicker { font: 700 13px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .soft { opacity: .78; }
+  h2 { font: 800 clamp(48px, 7.4vw, 116px)/.9 var(--display); letter-spacing: -.04em; }
+  i.s { font: italic 400 1.08em/.8 var(--serif); letter-spacing: -.01em; padding-right: .04em; }
+  .sticker { display: inline-block; background: var(--lime); color: var(--berry); font: 800 15px/1.15 var(--display); padding: 10px 16px; border-radius: 999px; rotate: var(--rot, -6deg);
+    box-shadow: 0 8px 20px -10px oklch(0.27 0.09 350 / .5); }
+  .gap { background: oklch(0.97 0.12 100); color: var(--berry); outline: 1.5px dashed oklch(0.6 0.12 80); border-radius: 4px; padding: 0 .3em; }
+
+  /* ---------- ins and outs: elements pop in when they arrive and tuck away when they leave ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { transition: opacity .5s var(--out), transform .7s var(--out), clip-path .8s var(--out); transition-delay: calc(var(--d, 0) * 70ms); }
+    .rv.pop:not(.in) { opacity: 0; transform: scale(.6) rotate(-10deg); }
+    .rv.pop { transition-timing-function: ease-out, var(--pop), ease; }
+    .rv.up:not(.in) { opacity: 0; transform: translateY(40px); }
+    .rv.wipe { clip-path: inset(0 0 -10% 0); }
+    .rv.wipe:not(.in) { clip-path: inset(0 0 100% 0); transform: translateY(.25em); }
+    .rv.drop:not(.in) { opacity: 0; transform: translateY(-60px) rotate(8deg); }
+    .rv.drop { transition-timing-function: ease-out, var(--pop); }
+    .rv:not(.in) { transition-duration: .25s, .3s, .3s; transition-delay: 0ms; }   /* exits are shorter than entrances */
+  }
+
+  /* ---------- nav: full bar that springs into a pill ---------- */
+  .bar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+  .nav { pointer-events: auto; display: flex; align-items: center; gap: calc(36px - var(--m, 0) * 18px);
+    width: var(--w, 100vw); margin-top: calc(var(--m, 0) * 14px);
+    padding: calc(20px - var(--m, 0) * 12px) calc(5vw - var(--m, 0) * (5vw - 8px)) calc(20px - var(--m, 0) * 12px) calc(5vw - var(--m, 0) * (5vw - 24px));
+    border-radius: calc(var(--m, 0) * 999px);
+    background: color-mix(in oklch, var(--berry) calc(var(--c, 0) * 100%), oklch(0.87 0.085 355 / 0));
+    color: color-mix(in oklch, var(--gum-hi) calc(var(--c, 0) * 100%), var(--berry));
+    box-shadow: 0 18px 40px -16px oklch(0.27 0.09 350 / calc(var(--c, 0) * 0.5)); white-space: nowrap; overflow: hidden; }
+  .logo { font: 800 calc(24px - var(--m, 0) * 4px)/1 var(--display); letter-spacing: -.02em; text-decoration: none; margin-right: auto; }
+  .nav ul { display: flex; gap: calc(28px - var(--m, 0) * 10px); list-style: none; padding: 0; }
+  .nav ul a { text-decoration: none; font-weight: 500; font-size: 16px; padding: 10px 0; }
+  .nav ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .nav .cta { background: var(--lime); color: var(--berry); text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px; }
+  @media (max-width: 760px) { .nav ul { display: none; } }
+
+  /* ---------- hero: the compact, centre stage, over a name too big for the screen ---------- */
+  .hero { height: 260svh; position: relative; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  /* kinetic headline (web-design/heroes/kinetic-type): words rise through a mask, lines slide apart at their own speed and lean into it */
+  .kin { position: absolute; inset: 0; font: 800 clamp(64px, 13vw, 230px)/.84 var(--display); letter-spacing: -.055em; pointer-events: none; }
+  .line { position: absolute; display: block; white-space: nowrap; will-change: transform; transform: translateX(var(--x, 0)) skewX(var(--k, 0deg)); }
+  .l1 { top: 13svh; left: 3vw; }
+  .l2 { top: 50%; translate: 0 -50%; left: 9vw; }
+  .l3 { bottom: 5svh; left: 5vw; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .06em; margin-right: .16em; }
+  .w:last-child { margin-right: 0; }
+  .w > span { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .w > span { transform: translateY(105%); animation: rise .9s cubic-bezier(.2, .75, .15, 1) forwards; animation-delay: var(--dl); }
+    @keyframes rise { to { transform: translateY(0); } }
+  }
+  .swap { color: color-mix(in oklab, var(--berry), var(--hot) calc(var(--c, 0) * 100%)); transform: scale(var(--sc, 1)) rotate(calc(var(--c, 0) * -3deg)); transform-origin: 0 80%; }
+  .swap i { font: italic 400 1.02em/1 var(--serif); letter-spacing: -.02em; }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center end; padding-right: 8vw; perspective: 1700px; perspective-origin: 50% 40%; z-index: 2; pointer-events: none; }
+  .compact { --D: min(37svh, 30vw, 420px); width: var(--D); height: calc(var(--D) * 2 + 10px); position: relative; transform-style: preserve-3d;
+    translate: 0 calc((1 - var(--o, 0)) * var(--D) * -0.5);
+    transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) rotate(calc((1 - var(--o, 0)) * -10deg)); }
+  .base, .lid { position: absolute; left: 0; bottom: 0; width: var(--D); height: var(--D); border-radius: 50%; }
+  .base { background: var(--metal); box-shadow: inset 0 -6px 14px oklch(0.45 0.08 20 / .5), inset 0 4px 10px oklch(1 0 0 / .6), 0 50px 70px -30px oklch(0.27 0.09 350 / .7); }
+  .hinge { position: absolute; left: 50%; top: -7px; width: 24%; height: 14px; translate: -50% 0; border-radius: 8px; background: var(--metal); box-shadow: inset 0 -2px 3px oklch(0.45 0.08 20 / .5); }
+  .pan { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; box-shadow: inset 0 6px 16px oklch(0.4 0.1 0 / .45); }
+  .pan svg { width: 100%; height: 100%; display: block; }
+  .pan::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 35%, oklch(1 0 0 / .6) 48%, transparent 60%);
+    translate: calc(-60% + var(--o, 0) * 120% + var(--sx, 0) * 30%) 0; mix-blend-mode: soft-light; }
+  .pan .press { position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 calc(var(--D) * .26)/1 var(--serif);
+    color: oklch(0.8 0.1 355); text-shadow: -1px -1px 0 oklch(1 0 0 / .7), 2px 2px 2px oklch(0.45 0.13 355 / .55); rotate: -8deg; }
+  .lid { transform-origin: 50% 0; transform: rotateX(calc(var(--o, 0) * 172deg)); transform-style: preserve-3d; }
+  .face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .front { background: var(--metal); display: grid; place-items: center; box-shadow: inset 0 4px 12px oklch(1 0 0 / .6), inset 0 -8px 18px oklch(0.45 0.08 20 / .45); }
+  .front .mono { font: italic 400 calc(var(--D) * .42)/1 var(--serif); color: oklch(0.7 0.08 22); text-shadow: 1px 1px 0 oklch(1 0 0 / .65), -1px -1px 1px oklch(0.45 0.08 20 / .55); }
+  .back { transform: rotateX(180deg); background: var(--metal); }
+  .mirror { position: absolute; inset: 7%; border-radius: 50%; overflow: hidden; background: var(--gum-lo); }
+  .mirror img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(calc(.6 + var(--o, 0) * .5)) brightness(calc(.75 + var(--o, 0) * .3)); }
+  .mirror::after { content: ""; position: absolute; inset: 0; background: linear-gradient(140deg, oklch(1 0 0 / .45) 0%, transparent 32%, transparent 70%, oklch(1 0 0 / .18) 100%); }
+  .hero .sticker { position: absolute; z-index: 5; pointer-events: none; transition: opacity .3s, transform .5s var(--pop); }
+  .st-open { top: 56%; right: 3vw; --rot: 8deg; }
+  .st-hi { top: 30svh; right: calc(8vw + min(37svh, 30vw) - 40px); --rot: -7deg; }
+  .st-role { top: 15svh; right: 5vw; --rot: 4deg; background: var(--gum-hi); }
+  .hero[data-open="1"] .st-open, .hero:not([data-open="1"]) .st-hi { opacity: 0; transform: scale(.5); }
+  .about { padding: clamp(70px, 12vh, 130px) 0 0; position: relative; z-index: 2; }
+  .about .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 5vw, 80px); align-items: end; }
+  .about .lede { font: 500 clamp(24px, 2.5vw, 36px)/1.25 var(--display); letter-spacing: -.02em; }
+  .about .lede b { color: var(--hot-dark); font-weight: 800; }
+  @media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; } }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 700 16px/1 var(--sans); text-decoration: none; transition: transform .2s var(--out), background-color .2s; }
+  .btn:hover { transform: translateY(-2px) rotate(-1.5deg); }
+  .btn:active { transform: scale(.95); }
+  .btn-berry { background: var(--berry); color: var(--gum-hi); }
+  .btn-line { box-shadow: inset 0 0 0 2px var(--berry); }
+  .btn-line:hover { background: var(--berry); color: var(--gum-hi); }
+  .open-btn { position: absolute; z-index: 6; bottom: 4svh; right: 5vw; }
+  .hero[data-open="1"] .open-btn { opacity: 0; pointer-events: none; }
+
+  /* phones: same scroll story, laid out for a portrait screen. Name on top, compact in the middle, "gets it / launched." at the bottom,
+     all inside one pinned screen so the lid opens and the lines slide while you scroll. */
+  @media (max-width: 860px) {
+    .hero { height: 230svh; }
+    .kin { font-size: min(15.5vw, 9svh); }
+    .l1 { top: calc(78px + 1svh); left: 4vw; }
+    .l2 { top: auto; translate: none; left: 5vw; bottom: calc(4svh + min(15.5vw, 9svh) * 1.02); }
+    .l3 { bottom: 4svh; left: 16vw; }
+    .stage { inset: calc(78px + 1svh + min(15.5vw, 9svh)) 0 calc(4svh + min(15.5vw, 9svh) * 2.1) 0; place-items: center; padding: 0; }
+    .compact { --D: min(27svh, 62vw, calc((100svh - 78px - 9svh - min(15.5vw, 9svh) * 3.2) / 2)); }
+    .open-btn, .st-role { display: none; }
+    .logo { opacity: var(--m, 0); }   /* the giant name is right below it at the top, so the small one waits until you scroll */
+    .st-open { top: 52%; right: 3vw; left: auto; font-size: 13px; padding: 8px 12px; }
+    .st-hi { top: 24%; left: 3vw; right: auto; font-size: 13px; padding: 8px 12px; }
+  }
+
+  /* ---------- clients as woven labels ---------- */
+  .labels { padding: clamp(70px, 12vh, 130px) 0 clamp(40px, 8vh, 90px); }
+  .labels header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .labels h2 { font-size: clamp(40px, 5.6vw, 84px); }
+  .woven { list-style: none; padding: 0; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 22px 18px; align-items: center; }
+  .woven li { rotate: var(--r, 0deg); }
+  .tagl { --fab: oklch(0.985 0.008 355); --thread: var(--hot-dark); display: grid; place-items: center; min-width: 210px; height: 104px; padding: 0 38px; position: relative;
+    background: linear-gradient(100deg, oklch(1 0 0 / 0) 30%, oklch(1 0 0 / .7) 45%, oklch(1 0 0 / 0) 60%) 0 0 / 300% 100%,
+      repeating-linear-gradient(90deg, oklch(0 0 0 / .025) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, oklch(0 0 0 / .035) 0 1px, transparent 1px 3px), var(--fab);
+    color: var(--berry); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+    filter: drop-shadow(0 10px 14px oklch(0.27 0.09 350 / .18)); transition: transform .35s var(--pop), background-position .9s ease-out; }
+  .tagl::before { content: ""; position: absolute; inset: 9px 24px; border: 1.5px dashed color-mix(in oklch, var(--thread) 70%, transparent); border-radius: 3px; }
+  .tagl:hover { transform: translateY(-6px) rotate(-2deg) scale(1.04); background-position: 100% 0, 0 0, 0 0, 0 0; }
+  .tagl img { height: var(--h, 34px); width: auto; max-width: 150px; display: block; position: relative; }
+  .tagl em { font: italic 400 28px/1 var(--serif); }
+  .more-l { --fab: var(--lime); --thread: var(--berry); }
+  @media (max-width: 600px) { .woven { gap: 14px 10px; } .tagl { min-width: 0; height: 78px; padding: 0 30px; } .tagl img { height: calc(var(--h, 34px) * .75); max-width: 110px; } .tagl em { font-size: 22px; } }
+
+  /* ---------- key ingredients: back of the box ---------- */
+  .box { padding: clamp(60px, 10vh, 120px) 0; }
+  .label { background: var(--gum-hi); color: var(--berry); border-radius: 26px; padding: clamp(28px, 5vw, 64px); box-shadow: 0 40px 80px -40px oklch(0.27 0.09 350 / .45);
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 72px); position: relative; }
+  .label h2 { font-size: clamp(48px, 6.4vw, 96px); }
+  .label .sub { margin-top: 14px; max-width: 38ch; }
+  .actives { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; border-top: 2px solid var(--berry); }
+  .act { padding: 18px 16px 18px 0; border-bottom: 1px solid oklch(0.27 0.09 350 / .18); }
+  .act:nth-child(odd) { border-right: 1px solid oklch(0.27 0.09 350 / .18); }
+  .act:nth-child(even) { padding-left: 16px; }
+  .act .num { display: block; font: 800 clamp(48px, 5.4vw, 84px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--hot-dark); }
+  .act p { font-size: 15px; font-weight: 500; margin-top: 4px; }
+  .small dl { display: grid; gap: 20px; }
+  .small dt { font: 700 13px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .small dd { margin-top: 6px; font-size: 15px; line-height: 1.55; }
+  .small .inci { text-transform: uppercase; letter-spacing: .04em; font-size: 13.5px; }
+  .label > .sticker { position: absolute; top: -18px; right: 28px; }
+  @media (max-width: 860px) { .label { grid-template-columns: 1fr; } }
+
+  /* ---------- the rail: tags slide past like a shop window, and swing as they move ---------- */
+  .trail { position: relative; }
+  .trail .pinr { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; padding-top: clamp(90px, 13svh, 130px); }
+  .trail header { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .trail h2 { font-size: clamp(44px, 6.4vw, 100px); }
+  .count { font: 800 clamp(26px, 3vw, 44px)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .count span { opacity: .45; }
+  .railbar { position: relative; margin-top: clamp(24px, 5svh, 56px); }
+  .railbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; z-index: 1; background: linear-gradient(180deg, oklch(0.98 0.01 350), oklch(0.72 0.03 350) 60%, oklch(0.88 0.02 350));
+    box-shadow: 0 10px 18px -8px oklch(0 0 0 / .5); }
+  .track { display: flex; gap: clamp(20px, 3vw, 44px); padding: 0 6vw; width: max-content; will-change: transform; list-style: none; }
+  .track li { flex: none; width: clamp(250px, 22vw, 320px); }
+  .tag { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; position: relative; padding-top: 74px; transform-origin: 50% 0; text-decoration: none; }
+  .tag::before { content: ""; position: absolute; left: 50%; top: -4px; width: 2px; height: 96px; background: oklch(0.95 0.02 350 / .55); translate: -50% 0; }
+  .tag::after { content: ""; position: absolute; left: 50%; top: -2px; width: 22px; height: 22px; translate: -50% 0; border: 3px solid oklch(0.9 0.02 350); border-bottom-color: transparent; border-radius: 50%; } /* hanger hook */
+  .tag .card { display: block; background: var(--shade); color: var(--ink, var(--berry)); border-radius: 18px 18px 22px 22px; padding: 46px 22px 24px; position: relative;
+    clip-path: polygon(22% 0, 78% 0, 100% 9%, 100% 100%, 0 100%, 0 9%); transition: transform .35s var(--pop); }
+  .tag .card::before { content: ""; position: absolute; left: 50%; top: 16px; width: 16px; height: 16px; border-radius: 50%; translate: -50% 0; background: var(--berry); box-shadow: inset 0 0 0 3px oklch(0.85 0.05 60); }
+  .tag:hover .card { transform: translateY(8px) scale(1.03); }
+  .tag:focus-visible { outline: none; }
+  .tag:focus-visible .card { box-shadow: inset 0 0 0 4px currentColor; }
+  .tag .brand { font: 700 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; opacity: .85; display: block; }
+  .tag .style { font: 800 clamp(26px, 2.3vw, 32px)/1 var(--display); letter-spacing: -.03em; margin-top: 10px; display: block; }
+  .tag .price { display: grid; gap: 4px; margin-top: 22px; padding-top: 14px; border-top: 1.5px dashed currentColor; font-size: 15px; line-height: 1.35; }
+  .tag .was { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .8; }
+  .tag .now { font: 800 clamp(22px, 2vw, 28px)/1.05 var(--display); letter-spacing: -.02em; margin-top: 4px; }
+  .tag .more { display: inline-block; margin-top: 18px; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) { .track li { width: 76vw; } .trail header { flex-wrap: wrap; } .trail h2 { font-size: 13vw; } .count { display: none; } }
+
+  dialog { border: 0; padding: 0; border-radius: 28px; width: min(760px, 100% - 32px); max-height: calc(100svh - 32px); background: var(--gum-hi); color: var(--berry);
+    box-shadow: 0 40px 120px -30px oklch(0.2 0.08 350 / .7); }
+  dialog::backdrop { background: oklch(0.27 0.09 350 / .6); }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: pop .5s var(--pop); }
+    dialog[open]::backdrop { animation: fade .3s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.9) rotate(-2deg); } }
+    @keyframes fade { from { opacity: 0; } }
+  }
+  .story-top { background: var(--shade); color: var(--ink, var(--berry)); padding: 36px clamp(24px, 5vw, 48px) 30px; }
+  .story-top h3 { font: 800 clamp(34px, 5vw, 56px)/.95 var(--display); letter-spacing: -.035em; margin-top: 10px; }
+  .story-top .big { font: 800 clamp(44px, 7vw, 80px)/1 var(--display); letter-spacing: -.04em; margin-top: 22px; }
+  .story-top .big small { display: block; font: 500 16px/1.4 var(--sans); letter-spacing: 0; margin-top: 6px; }
+  .story dl { display: grid; gap: 22px; padding: 30px clamp(24px, 5vw, 48px) 36px; }
+  .story dt { font: 700 13px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+  .story dd { margin-top: 6px; }
+  .close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: var(--berry); color: var(--gum-hi); font-size: 22px; line-height: 1; }
+
+  /* ---------- same job, different shelf ---------- */
+  .halves { padding: clamp(90px, 14vh, 160px) 0 0; }
+  .halves h2 { margin: 14px 0 44px; }
+  .pairs { border-radius: 26px; overflow: hidden; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair > * { padding: 22px clamp(20px, 3vw, 40px); }
+  .pair .now { background: var(--berry); color: var(--gum-hi); font-size: 17px; }
+  .pair .next { background: var(--gum-hi); color: var(--berry); font: 800 clamp(20px, 2vw, 28px)/1.15 var(--display); letter-spacing: -.02em; }
+  .pair + .pair > * { border-top: 1px solid oklch(0.87 0.085 355 / .18); }
+  .pair + .pair .next { border-top-color: oklch(0.27 0.09 350 / .14); }
+  .pair.head > * { font: 700 13px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding-block: 18px; }
+  @media (max-width: 680px) { .pair { grid-template-columns: 1fr; } .pair .now { padding-bottom: 10px; } .pair .next { padding-top: 12px; } .pair.head { display: none; } }
+
+  /* ---------- shelf life ---------- */
+  .career { padding: clamp(90px, 14vh, 160px) 0; display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 96px); }
+  .career .lead { margin-top: 20px; max-width: 34ch; }
+  .jobs { list-style: none; padding: 0; }
+  .jobs li { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 22px 0; border-top: 2px solid currentColor; }
+  .jobs li + li { border-top: 1px solid color-mix(in oklch, currentColor 22%, transparent); }
+  .jobs .when { font-size: 15px; font-weight: 500; padding-top: 6px; }
+  .jobs h3 { font: 800 26px/1.1 var(--display); letter-spacing: -.02em; }
+  .jobs p { margin-top: 6px; font-size: 17px; opacity: .8; }
+  @media (max-width: 860px) { .career { grid-template-columns: 1fr; } .jobs li { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* ---------- footer: fixed under the page, comes out from under it slower than the page moves (web-design/footers/parallax-reveal) ---------- */
+  main { position: relative; z-index: 2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.5' cy='.42' r='.62'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='.06'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.09'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23p)'%3E%3Cpath d='M38 0 76 38 38 76 0 38z'/%3E%3Cpath d='M0-38 38 0 0 38-38 0z'/%3E%3Cpath d='M76-38 114 0 76 38 38 0z'/%3E%3Cpath d='M0 38 38 76 0 114-38 76z'/%3E%3Cpath d='M76 38 114 76 76 114 38 76z'/%3E%3C/g%3E%3Cpath d='M0 38 38 0 76 38 38 76z' fill='none' stroke='%23000' stroke-opacity='.16' stroke-width='1' stroke-dasharray='3 3'/%3E%3Cpath d='M0 39 38 1 76 39 38 77z' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='1' stroke-dasharray='3 3'/%3E%3C/svg%3E") 0 0 / 76px 76px, var(--bg, var(--gum)); margin-bottom: 78svh;
+    box-shadow: 0 30px 60px -20px oklch(0.2 0.08 350 / .45); border-radius: 0 0 36px 36px; }
+  footer { position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; height: 78svh; overflow: hidden; color: var(--berry);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.5' cy='.42' r='.62'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='.06'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.09'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23p)'%3E%3Cpath d='M38 0 76 38 38 76 0 38z'/%3E%3Cpath d='M0-38 38 0 0 38-38 0z'/%3E%3Cpath d='M76-38 114 0 76 38 38 0z'/%3E%3Cpath d='M0 38 38 76 0 114-38 76z'/%3E%3Cpath d='M76 38 114 76 76 114 38 76z'/%3E%3C/g%3E%3Cpath d='M0 38 38 0 76 38 38 76z' fill='none' stroke='%23000' stroke-opacity='.16' stroke-width='1' stroke-dasharray='3 3'/%3E%3Cpath d='M0 39 38 1 76 39 38 77z' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='1' stroke-dasharray='3 3'/%3E%3C/svg%3E") 0 0 / 76px 76px, var(--hot); }
+  footer .inner { height: 100%; padding: 12svh 0 5svh; display: grid; grid-template-rows: 1fr auto; gap: 4svh; transform: translateY(calc((1 - var(--p, 1)) * 30%)); will-change: transform; }
+  footer .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: end; }
+  footer h2 { font-size: clamp(52px, 8vw, 128px); color: var(--berry); }
+  footer h2 i.s { color: var(--gum-hi); }
+  footer .links { display: grid; gap: 6px; justify-items: start; }
+  footer .links a:not(.magnet) { font-size: 18px; font-weight: 700; padding: 10px 0; text-decoration: none; border-bottom: 2px solid var(--berry); }
+  .field { display: inline-grid; place-items: center; padding: 60px; margin: -60px -60px -36px; }
+  .magnet { display: inline-flex; align-items: center; gap: .5em; padding: .6em 1.3em; border-radius: 999px; text-decoration: none;
+    font: 800 clamp(22px, 2.2vw, 32px)/1 var(--display); letter-spacing: -.02em; background: var(--lime); color: var(--berry);
+    transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--sx, 1), var(--sy, 1));
+    box-shadow: calc(var(--x, 0px) * -0.3) calc(18px - var(--y, 0px) * 0.3) 40px -18px oklch(0.27 0.09 350 / .55); will-change: transform; }
+  .magnet span { display: inline-block; transform: translate(var(--lx, 0px), var(--ly, 0px)); }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 500; }
+  @media (max-width: 760px) { footer .cols { grid-template-columns: 1fr; gap: 28px; } footer .inner { padding-top: 9svh; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">Sarah Webb</a>
+    <ul>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#rail">Work</a></li>
+      <li><a href="#career">Career</a></li>
+    </ul>
+    <a class="cta" href="#contact">Get in touch</a>
+  </nav>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction" data-bg="0.87 0.085 355" data-fg="0.27 0.09 350">
+    <div class="pin">
+      <h1 class="kin" aria-label="Sarah Webb gets it launched.">
+        <span class="line l1" aria-hidden="true"><span class="w"><span>Sarah</span></span><span class="w"><span>Webb</span></span></span>
+        <span class="line l2" aria-hidden="true"><span class="w"><span>gets</span></span><span class="w"><span>it</span></span></span>
+        <span class="line l3" aria-hidden="true"><span class="w"><span class="swap"><i>launched.</i></span></span></span>
+      </h1>
+      <div class="stage">
+        <div class="compact">
+          <div class="base">
+            <span class="hinge"></span>
+            <div class="pan"><svg viewBox="0 0 100 100" aria-hidden="true" id="mosaic"></svg><span class="press" aria-hidden="true">Sarah</span></div>
+          </div>
+          <div class="lid">
+            <div class="face front"><span class="mono" aria-hidden="true">SW</span></div>
+            <div class="face back"><div class="mirror"><img src="sarah.webp" alt="Sarah Webb smiling, with the London Eye behind her" width="800" height="800"></div></div>
+          </div>
+        </div>
+      </div>
+      <span class="sticker st-role" aria-hidden="true">Open to fashion and beauty</span>
+      <span class="sticker st-open" aria-hidden="true">Scroll to open me</span>
+      <span class="sticker st-hi" aria-hidden="true">Hi, it's me</span>
+      <button class="btn btn-berry open-btn" type="button">Open the compact</button>
+    </div>
+  </section>
+
+  <section class="about" aria-label="About Sarah" data-bg="0.87 0.085 355" data-fg="0.27 0.09 350">
+    <div class="wrap">
+      <div><p class="kicker rv up">Campaign and project manager</p><div class="ctas rv up" style="--d:2"><a class="btn btn-berry" href="#rail">See the work</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div>
+      <p class="lede rv up" style="--d:1">Seven years taking campaigns from brief to results for <b>Harrods</b>, <b>John Lewis</b>, <b>Nestlé</b>, <b>Virgin Atlantic</b> and more. Next, I want to run launches for a fashion or beauty brand.</p>
+    </div>
+  </section>
+
+  <section class="labels" id="clients" aria-labelledby="clients-title" data-bg="0.95 0.035 355" data-fg="0.27 0.09 350">
+    <div class="wrap">
+      <header>
+        <h2 id="clients-title" class="rv wipe">Sewn into <i class="s">my work</i></h2>
+        <span class="sticker rv pop" style="--rot:5deg">Retail, travel, food, gaming and more</span>
+      </header>
+      <!-- Logos from Wikimedia Commons, as published by each brand -->
+      <ul class="woven">
+        <li class="rv drop" style="--d:0;--r:-3deg"><span class="tagl" style="--fab: oklch(0.985 0.008 355); --h: 40px"><img src="logos/harrods.svg" alt="Harrods" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:1;--r:2deg"><span class="tagl" style="--fab: oklch(0.97 0.02 80); --h: 30px"><img src="logos/john-lewis.svg" alt="John Lewis & Partners" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:2;--r:-1.5deg"><span class="tagl" style="--fab: oklch(0.95 0.03 355); --h: 62px"><img src="logos/nestle.svg" alt="Nestlé" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:3;--r:2.5deg"><span class="tagl" style="--fab: oklch(0.985 0.008 355); --h: 38px"><img src="logos/virgin-atlantic.svg" alt="Virgin Atlantic" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:4;--r:-2deg"><span class="tagl" style="--fab: oklch(0.97 0.02 80); --h: 26px"><img src="logos/pokerstars.svg" alt="PokerStars" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:5;--r:1.5deg"><span class="tagl" style="--fab: oklch(0.95 0.03 355); --h: 40px"><img src="logos/lloyds-banking-group.png" alt="Lloyds Banking Group" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:6;--r:-2.5deg"><span class="tagl" style="--fab: oklch(0.985 0.008 355); --h: 30px"><img src="logos/rac.png" alt="RAC" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:7;--r:2deg"><span class="tagl" style="--fab: oklch(0.97 0.02 80); --h: 20px"><img src="logos/bae-systems.svg" alt="BAE Systems" loading="lazy"></span></li>
+        <li class="rv drop" style="--d:8;--r:1.5deg"><span class="tagl more-l"><em>and more</em></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="box" id="ingredients" aria-labelledby="ing-title" data-bg="0.95 0.035 355" data-fg="0.27 0.09 350">
+    <div class="wrap">
+      <div class="label rv up">
+        <span class="sticker rv pop" style="--d:4">New formula</span>
+        <div>
+          <p class="kicker">Back of the box</p>
+          <h2 id="ing-title">Key <i class="s">ingredients</i></h2>
+          <p class="sub">From Lloyds Banking Group, one month after we rebuilt their campaigns. Impressions dropped 22% in the same month, on purpose: fewer, better-placed ads.</p>
+          <div class="actives">
+            <div class="act"><span class="num" data-to="154" data-pre="+" data-suf="%">+154%</span><p>clicks</p></div>
+            <div class="act"><span class="num" data-to="28" data-pre="−" data-suf="%">−28%</span><p>cost per acquisition</p></div>
+            <div class="act"><span class="num" data-to="7">7</span><p>years running campaigns</p></div>
+            <div class="act"><span class="num" data-to="4.5" data-dp="1">4.5</span><p>years at Enhance Media</p></div>
+          </div>
+        </div>
+        <div class="small">
+          <dl>
+            <div><dt>Ingredients</dt><dd class="inci">Campaign planning, scoping, proposals, budgets and media spend, paid search, paid social, fortnightly client calls, business reviews, process writing, AI audits, calm under pressure.</dd></div>
+            <div><dt>Directions</dt><dd>Hand over the brief. Agree the date. I'll get everyone else there on time.</dd></div>
+            <div><dt>Tested on</dt><dd>Harrods, John Lewis, Nestlé, Virgin Atlantic, PokerStars, Lloyds Banking Group, RAC, BAE Systems and more.</dd></div>
+            <div><dt>Suitable for</dt><dd>Fashion and beauty launches, product drops and seasonal campaigns.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trail" id="rail" aria-labelledby="rail-title" data-bg="0.27 0.09 350" data-fg="0.95 0.035 355">
+    <div class="pinr">
+      <header class="wrap">
+        <div><p class="kicker soft">The work</p><h2 id="rail-title">This season's <i class="s">pieces</i></h2></div>
+        <p class="count" aria-hidden="true"><b>01</b> <span>/ 05</span></p>
+      </header>
+      <div class="railbar">
+        <ul class="track">
+          <li><button class="tag" type="button" data-open="s-lbg" style="--shade: var(--hot-dark); --ink: oklch(0.99 0.01 355)">
+            <span class="card"><span class="brand">Lloyds Banking Group</span><span class="style">The Rebuild</span>
+            <span class="price"><span class="was">Was: a campaign built for old goals</span><span>Now:</span><span class="now">+154% clicks</span></span>
+            <span class="more">Read the story</span></span></button></li>
+          <li><button class="tag" type="button" data-open="s-rac" style="--shade: var(--lime)">
+            <span class="card"><span class="brand">RAC</span><span class="style">Calm Under Pressure</span>
+            <span class="price"><span class="was">Was: lots of requests, no set agenda</span><span>Now:</span><span class="now">Calls that run smoothly</span></span>
+            <span class="more">Read the story</span></span></button></li>
+          <li><button class="tag" type="button" data-open="s-bae" style="--shade: var(--gum-hi)">
+            <span class="card"><span class="brand">BAE Systems</span><span class="style">First Edition</span>
+            <span class="price"><span class="was">Was: no template for an AI audit</span><span>Now:</span><span class="now">The first one, and the template</span></span>
+            <span class="more">Read the story</span></span></button></li>
+          <li><button class="tag" type="button" data-open="s-dst" style="--shade: var(--gum)">
+            <span class="card"><span class="brand">Budgets</span><span class="style">Budget Proof</span>
+            <span class="price"><span class="was">Was: a tax charge missing from budgets</span><span>Now:</span><span class="now">In every budget plan</span></span>
+            <span class="more">Read the story</span></span></button></li>
+          <li><a class="tag" href="#contact" style="--shade: oklch(0.36 0.07 155); --ink: oklch(0.9 0.08 85)">
+            <span class="card"><span class="brand">Harrods, John Lewis, Nestlé and more</span><span class="style">The Archive</span>
+            <span class="price"><span class="was">Was: too many to fit on one rail</span><span>Now:</span><span class="now">Ask me about them</span></span>
+            <span class="more">Get in touch</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="s-lbg" class="story" aria-labelledby="s-lbg-t" style="--shade: var(--hot-dark); --ink: oklch(0.99 0.01 355)">
+    <div class="story-top"><p class="kicker">Lloyds Banking Group</p><h3 id="s-lbg-t">The Rebuild</h3><p class="big">+154%<small>clicks in the first month, with cost per acquisition down 28%</small></p></div>
+    <dl>
+      <div><dt>The brief</dt><dd>LBG had new recruitment goals and more roles to hire for. The old campaign structure wasn't built for them.</dd></div>
+      <div><dt>What I did</dt><dd>Took the brief from their team, worked with our Head of Paid Marketing on a new structure, and walked the client through how it would hit their goals. They signed it off.</dd></div>
+      <div><dt>What happened next</dt><dd>I ran the review with LBG and their creative agency, which turned into a Q1 refresh and a bigger management fee. When they asked to cut reporting costs, I swapped the old reports for a one-page dashboard and a monthly insights report, both paid for.</dd></div>
+    </dl>
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  </dialog>
+  <dialog id="s-rac" class="story" aria-labelledby="s-rac-t" style="--shade: var(--lime)">
+    <div class="story-top"><p class="kicker">RAC</p><h3 id="s-rac-t">Calm Under Pressure</h3><p class="big">2027<small>RAC are looking to move to quarterly billing</small></p></div>
+    <dl>
+      <div><dt>The brief</dt><dd>RAC send a lot of requests, fast. When the agency moved from project managers to client services managers, they needed someone who could keep up.</dd></div>
+      <div><dt>What I did</dt><dd>Took over the internal PPC call and gave it a set agenda. I agree priorities with the client and set deadlines the team can actually hit.</dd></div>
+      <div><dt>What happened next</dt><dd>The calls run smoothly now. RAC still get everything they ask for, and the delivery team isn't swamped.</dd></div>
+    </dl>
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  </dialog>
+  <dialog id="s-bae" class="story" aria-labelledby="s-bae-t" style="--shade: var(--gum-hi)">
+    <div class="story-top"><p class="kicker">BAE Systems</p><h3 id="s-bae-t">First Edition</h3><p class="big">No. 1<small>our first audit using the new interactive report</small></p></div>
+    <dl>
+      <div><dt>The brief</dt><dd>A new kind of project for the agency, with no template to follow. I put my hand up for it, on top of LBG and RAC.</dd></div>
+      <div><dt>What I did</dt><dd>Planned and ran it. When the scoring compared a defence company with Amazon, I questioned it with the team. I kept the project plan updated with the real tasks and hours as things changed.</dd></div>
+      <div><dt>What happened next</dt><dd>I'm turning that plan into a template every client services manager can use on future audits.</dd></div>
+    </dl>
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  </dialog>
+  <dialog id="s-dst" class="story" aria-labelledby="s-dst-t" style="--shade: var(--gum)">
+    <div class="story-top"><p class="kicker">Budgets</p><h3 id="s-dst-t">Budget Proof</h3><p class="big">Every<small>budget plan and budget check now includes the charge</small></p></div>
+    <dl>
+      <div><dt>The brief</dt><dd>A digital services tax charge had been left out of budget planning, and an account went over budget because of it.</dd></div>
+      <div><dt>What I did</dt><dd>Wrote a process that puts the charge into every budget plan and budget check, with a simple way to work out what to claim back.</dd></div>
+      <div><dt>What happened next</dt><dd>It was reviewed, finished and adopted by the team, so it doesn't happen again.</dd></div>
+    </dl>
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  </dialog>
+
+  <section class="halves" aria-labelledby="halves-title" data-bg="0.87 0.085 355" data-fg="0.27 0.09 350">
+    <div class="wrap">
+      <p class="kicker">Why fashion and beauty</p>
+      <h2 id="halves-title" class="rv wipe">Same job, <i class="s">different shelf</i></h2>
+      <div class="pairs">
+        <div class="pair head"><p class="now">What I do now</p><p class="next">What a launch needs</p></div>
+        <div class="pair rv up" style="--d:0"><p class="now">Turning a client's brief into a campaign plan</p><p class="next">Turning a collection or product brief into a launch plan</p></div>
+        <div class="pair rv up" style="--d:1"><p class="now">Getting the client, their creative agency and our team on one call</p><p class="next">Getting design, creative, PR and retail on one timeline</p></div>
+        <div class="pair rv up" style="--d:2"><p class="now">Scoping work and talking budgets and renewals with clients</p><p class="next">Keeping a launch on budget</p></div>
+        <div class="pair rv up" style="--d:3"><p class="now">Agreeing priorities when a client asks for everything at once</p><p class="next">Protecting the drop date</p></div>
+        <div class="pair rv up" style="--d:4"><p class="now">Reading the results and saying what to change next quarter</p><p class="next">Knowing what sold, and why</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap career" id="career" aria-labelledby="career-title" data-bg="0.87 0.085 355" data-fg="0.27 0.09 350">
+    <div>
+      <p class="kicker">Shelf life</p>
+      <h2 id="career-title" class="rv wipe">Seven years <i class="s">in</i></h2>
+      <p class="lead">I started on the delivery side as a project manager and moved into client services in August 2026.</p>
+    </div>
+    <ol class="jobs" reversed>
+      <li class="rv up" style="--d:0"><span class="when">Aug 2026 to now</span><div><h3>Client Services Manager, Enhance Media</h3><p>Lloyds Banking Group, RAC and BAE Systems. Proposals, scoping, budgets, client calls and business reviews. The other client services managers come to me with PPC questions.</p></div></li>
+      <li class="rv up" style="--d:1"><span class="when"><span class="gap">2022</span> to 2026</span><div><h3>Project Manager, Enhance Media</h3><p>Ran PPC projects from plan to delivery <span class="gap">Two or three highlights from the CV</span></p></div></li>
+      <li class="rv up" style="--d:2"><span class="when"><span class="gap">Dates</span></span><div><h3><span class="gap">Earlier role, company</span></h3><p><span class="gap">One line on what you did there</span></p></div></li>
+      <li class="rv up" style="--d:3"><span class="when"><span class="gap">Year</span></span><div><h3><span class="gap">Course, university or college</span></h3></div></li>
+    </ol>
+  </section>
+  <span id="contact" style="position:absolute;bottom:-78svh;height:1px" aria-hidden="true"></span>
+</main>
+
+<footer>
+  <div class="inner">
+    <div class="wrap cols">
+      <h2>Got a launch <i class="s">coming up?</i></h2>
+      <div class="links">
+        <span class="field"><a class="magnet" href="mailto:sarahrosewebb@aol.co.uk"><span>Email Sarah</span></a></span>
+        <a href="https://www.linkedin.com/in/sarah-webb-5b05751a5/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:sarahrosewebb@aol.co.uk">sarahrosewebb@aol.co.uk</a>
+      </div>
+    </div>
+    <div class="wrap legal"><span>Sarah Webb, campaign and project manager</span><span>Open to fashion and beauty roles</span></div>
+  </div>
+</footer>
+
+<script>
+  // ponytail: one rAF loop drives everything scroll-linked; reveals use one IntersectionObserver; no library
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const narrow = matchMedia('(max-width: 860px)');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // pressed-powder mosaic: tiles drift in size and tone so it reads pressed, not printed
+  (() => {
+    let s = 7, out = '';
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < 100; y += 5) for (let x = -2.5; x < 100; x += 5) {
+      const off = (y / 5) % 2 ? 2.5 : 0, l = 0.8 + rnd() * 0.13, c = 0.05 + rnd() * 0.07, h = 345 + rnd() * 30, w = 4.1 + rnd() * 0.5;
+      out += `<rect x="${(x + off + rnd() * .4).toFixed(2)}" y="${(y + rnd() * .4).toFixed(2)}" width="${w.toFixed(2)}" height="${w.toFixed(2)}" rx="${(0.6 + rnd()).toFixed(2)}" fill="oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})"/>`;
+    }
+    document.getElementById('mosaic').innerHTML = `<rect width="100" height="100" fill="oklch(0.7 0.1 355)"/>` + out;
+  })();
+
+  // ins and outs: toggle both ways, so things pop back in when you scroll up to them
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // background blends between sections (web-design/sections/colour-shift)
+  const secs = [...document.querySelectorAll('[data-bg]')].map(el => ({ el, bg: el.dataset.bg.split(' ').map(Number), fg: el.dataset.fg.split(' ').map(Number) }));
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const css = c => `oklch(${c[0].toFixed(4)} ${c[1].toFixed(4)} ${c[2].toFixed(2)})`;
+  let f = 0;
+
+  // nav
+  const nav = document.querySelector('.nav');
+  let nm = 0, nv = 0, nc = 0;
+
+  // compact: scroll opens it (phones too, the hero pins there as well); it tilts towards the cursor
+  const hero = document.querySelector('.hero'), stage = hero.querySelector('.pin'), compact = hero.querySelector('.compact');
+  let o = 0, ov = 0, tx = 0, ty = 0, ttx = 0, tty = 0;
+  hero.querySelector('.open-btn').addEventListener('click', () => scrollTo({ top: hero.offsetTop + (hero.offsetHeight - innerHeight) * 0.7, behavior: still ? 'auto' : 'smooth' }));
+  if (fine && !still) addEventListener('pointermove', e => { ttx = (e.clientY / innerHeight - .5) * -14; tty = (e.clientX / innerWidth - .5) * 18; });
+
+  // count-up
+  const box = document.querySelector('.label');
+  const stats = [...box.querySelectorAll('.act')].map((el, i) => {
+    const n = el.querySelector('.num'), d = n.dataset;
+    return { n, to: +d.to, dp: +(d.dp || 0), pre: d.pre || '', suf: d.suf || '', t: 0, delay: i * 9, frames: [110, 95, 70, 85][i] };
+  });
+  let started = false, frame = 0;
+
+  // rail: pinned, slides sideways (web-design/sections/horizontal-scroll); tags swing from the rail's own speed
+  const trail = document.querySelector('.trail'), track = trail.querySelector('.track'), countB = trail.querySelector('.count b');
+  const tags = [...track.querySelectorAll('.tag')].map((el, i) => ({ el, a: 0, v: 0, k: .05 + (i % 3) * .012 }));
+  let dist = 0, shown = 0, last = 0;
+  const size = () => { dist = Math.max(0, track.scrollWidth - innerWidth); trail.style.height = `${innerHeight + dist}px`; };
+  addEventListener('resize', size); size();
+  tags.forEach(t => {
+    t.el.addEventListener('pointerenter', e => { if (!still) t.v += (e.movementX || 4) * .3; });
+    if (t.el.dataset.open) t.el.addEventListener('click', () => document.getElementById(t.el.dataset.open).showModal());
+  });
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+  // kinetic headline: uneven word delays so it doesn't tick like a metronome; each line has its own distance and stiffness
+  document.querySelectorAll('.w > span').forEach((el, n) => el.style.setProperty('--dl', (0.15 + n * 0.09 + (n % 2) * 0.03).toFixed(3) + 's'));
+  const swap = document.querySelector('.swap');
+  const lines = [...document.querySelectorAll('.line')].map((el, n) => ({ el, x: 0, v: 0, dist: [-26, 22, 14][n], k: [0.05, 0.075, 0.06][n] }));
+  let sc = 0;
+
+  // footer comes out from under the page (footers/parallax-reveal); magnetic email button (interactions/magnetic-button)
+  const mainEl = document.querySelector('main'), footerEl = document.querySelector('footer'), inner = footerEl.querySelector('.inner');
+  let rise = 0;
+  const mag = document.querySelector('.magnet'), RADIUS = 200;
+  const spring = (k, d) => ({ x: 0, v: 0, t: 0, k, d });
+  const sp = { bx: spring(.14, .72), by: spring(.14, .72), lx: spring(.08, .78), ly: spring(.08, .78), sq: spring(.22, .62) };
+  addEventListener('pointermove', e => {
+    if (still || !fine) return;
+    const r = mag.getBoundingClientRect();
+    const cx = r.left + r.width / 2 - sp.bx.x, cy = r.top + r.height / 2 - sp.by.x;
+    const dx = e.clientX - cx, dy = e.clientY - cy, pull = Math.max(0, 1 - Math.hypot(dx, dy) / (RADIUS + r.width / 2));
+    const k = pull * pull * (3 - 2 * pull);
+    sp.bx.t = dx * .32 * k; sp.by.t = dy * .4 * k; sp.lx.t = dx * .16 * k; sp.ly.t = dy * .2 * k;
+  });
+  mag.addEventListener('pointerdown', () => sp.sq.t = 1);
+  addEventListener('pointerup', () => sp.sq.t = 0);
+
+  function tick() {
+    const mid = innerHeight / 2;
+
+    // colour shift
+    // hold each section's colour while it fills the screen, blend over the last half-screen before the next one
+    let t = 0;
+    secs.forEach((s, n) => {
+      const r = s.el.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) { const w = innerHeight * .5; t = n + (n < secs.length - 1 ? clamp((mid - (r.bottom - w)) / w) : 0); }
+    });
+    f = still ? t : f + (t - f) * .08;
+    const i = Math.min(secs.length - 2, Math.floor(f)), e = f - i, ee = e * e * (3 - 2 * e);
+    const fe = clamp((e - .38) / .24), fee = fe * fe * (3 - 2 * fe);
+    document.body.style.setProperty('--bg', css(mix(secs[i].bg, secs[i + 1].bg, ee)));
+    document.body.style.setProperty('--fg', css(mix(secs[i].fg, secs[i + 1].fg, fee)));
+
+    // nav
+    const nt = scrollY > 60 ? 1 : 0;
+    if (still) { nm = nt; nc = nt; } else { nv = (nv + (nt - nm) * .07) * .74; nm += nv; nc += (nt - nc) * (nt ? .08 : .16); }
+    nav.style.setProperty('--m', clamp(nm).toFixed(4)); nav.style.setProperty('--c', nc.toFixed(4));
+    nav.style.setProperty('--w', Math.min(innerWidth, innerWidth + (Math.min(600, innerWidth * .94) - innerWidth) * nm).toFixed(1) + 'px');
+
+    // compact
+    const hr = hero.getBoundingClientRect(), target = clamp((-hr.top / (hr.height - innerHeight) - 0.05) / 0.55);
+    if (still) o = target; else { ov = (ov + (target - o) * .06) * .78; o += ov; }   // a spring, so the lid overshoots like a real hinge
+    stage.style.setProperty('--o', Math.max(-0.02, o).toFixed(4));
+    hero.dataset.open = o > .6 ? '1' : '0';
+    tx += (ttx - tx) * .08; ty += (tty - ty) * .08;
+    compact.style.setProperty('--tx', tx.toFixed(2) + 'deg'); compact.style.setProperty('--ty', ty.toFixed(2) + 'deg');
+    stage.style.setProperty('--sx', (ty / 18).toFixed(3));
+
+    // count-up, once
+    if (!started && box.getBoundingClientRect().top < innerHeight * .6) started = true;
+    if (started) {
+      frame++;
+      for (const s of stats) {
+        if (frame > s.delay) s.t = still ? 1 : Math.min(1, s.t + 1 / s.frames);
+        const x = 1 - Math.pow(1 - s.t, 4);
+        s.n.textContent = s.pre + (s.to * x).toLocaleString('en-GB', { minimumFractionDigits: s.dp, maximumFractionDigits: s.dp }) + s.suf;
+      }
+    }
+
+    // rail
+    const p = dist ? clamp(-trail.getBoundingClientRect().top / dist) : 0;
+    shown = still ? p : shown + (p - shown) * .1;
+    track.style.transform = `translateX(${(-shown * dist).toFixed(1)}px)`;
+    const vel = (shown - last) * dist; last = shown;                 // px moved this frame
+    let near = 0, best = Infinity;
+    tags.forEach((tg, n) => {
+      const r = tg.el.getBoundingClientRect(), off = Math.abs(r.left + r.width / 2 - innerWidth / 2);
+      if (off < best) { best = off; near = n; }
+      const want = still ? 0 : clamp(vel * .6, -14, 14);              // moving left, the tags trail to the right, like clothes on a rail
+      tg.v = (tg.v + (want - tg.a) * tg.k) * .9; tg.a += tg.v;
+      tg.el.style.rotate = tg.a.toFixed(3) + 'deg';
+    });
+    const lbl = String(near + 1).padStart(2, '0'); if (countB.textContent !== lbl) countB.textContent = lbl;
+
+    // kinetic lines
+    const hp = clamp(-hr.top / (hero.offsetHeight - innerHeight)), he = hp * hp * (3 - 2 * hp);
+    const reach = narrow.matches ? .45 : 1;                           // shorter slides on a narrow screen so the words stay readable
+    for (const l of lines) {
+      const tgt = l.dist * he * reach;
+      if (still) l.x = tgt; else { l.v = (l.v + (tgt - l.x) * l.k) * .8; l.x += l.v; }
+      l.el.style.setProperty('--x', l.x.toFixed(2) + 'vw');
+      l.el.style.setProperty('--k', (l.v * -0.9).toFixed(2) + 'deg');
+    }
+    const ct = clamp((hp - .2) / .35);
+    sc = still ? ct : sc + (ct - sc) * .08;
+    swap.style.setProperty('--c', sc.toFixed(3)); swap.style.setProperty('--sc', (1 + sc * .1).toFixed(3));
+
+    // footer reveal
+    const ft = clamp((innerHeight - mainEl.getBoundingClientRect().bottom) / footerEl.offsetHeight);
+    rise = still ? ft : rise + (ft - rise) * .14;
+    inner.style.setProperty('--p', rise.toFixed(4));
+
+    // magnet
+    for (const q of Object.values(sp)) { if (still) { q.x = q.t; continue; } q.v = (q.v + (q.t - q.x) * q.k) * q.d; q.x += q.v; }
+    mag.style.setProperty('--x', sp.bx.x.toFixed(2) + 'px'); mag.style.setProperty('--y', sp.by.x.toFixed(2) + 'px');
+    mag.style.setProperty('--lx', sp.lx.x.toFixed(2) + 'px'); mag.style.setProperty('--ly', sp.ly.x.toFixed(2) + 'px');
+    mag.style.setProperty('--sx', (1 + sp.sq.x * .05).toFixed(4)); mag.style.setProperty('--sy', (1 - sp.sq.x * .1).toFixed(4));
+
+    requestAnimationFrame(tick);
+  }
+  tick();
+</script>
+</body>
+</html>

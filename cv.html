@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarah Webb CV</title>
+<style>
+  /* ponytail: fonts saved locally (latin, variable) so headless print-to-PDF never falls back to Arial */
+  @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: block; src: url(fonts/BricolageGrotesque-700.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: block; src: url(fonts/HankenGrotesk-400.woff2) format("woff2"); }
+  /* ATS first: one column, real text in reading order, standard headings, no tables, contact in the body.
+     Look: the portfolio's shop paperwork. A quilted Berry band up top (the site's handbag satin), Paper below,
+     Bubblegum + Chartreuse only in the swing-tag details, the stat tags and the QR tag. */
+  :root { --paper: oklch(0.995 0.004 355); --berry: oklch(0.27 0.09 350); --soft: oklch(0.42 0.06 350); --gum: oklch(0.87 0.085 355); --gum-hi: oklch(0.95 0.035 355);
+    --hot: oklch(0.55 0.22 358); --lime: oklch(0.91 0.19 122);
+    --display: "Bricolage Grotesque", Arial, sans-serif; --sans: "Hanken Grotesk", Arial, sans-serif; }
+  @page { size: A4; margin: 12mm 0; }
+  @page :first { margin-top: 0; }   /* the berry band bleeds off the top of page one only */
+  * { box-sizing: border-box; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { background: oklch(0.93 0.03 355); }
+  body { font: 400 9.6pt/1.45 var(--sans); color: var(--berry); }
+  .sheet { width: 210mm; margin: 24px auto; background: var(--paper); box-shadow: 0 20px 50px -20px oklch(0.27 0.09 350 / .35); }
+  .body { padding: 6mm 15mm 12mm; }
+  @media print { html { background: var(--paper); } .sheet { margin: 0; box-shadow: none; } }
+
+  /* ---------- header: quilted berry band, name large, QR on a swing tag ---------- */
+  header { display: grid; grid-template-columns: 1fr auto; gap: 0 8mm; padding: 11mm 15mm 8mm; color: var(--gum-hi);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cdefs%3E%3CradialGradient id='p' cx='.5' cy='.42' r='.62'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.12'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23p)'%3E%3Cpath d='M38 0 76 38 38 76 0 38z'/%3E%3Cpath d='M0-38 38 0 0 38-38 0z'/%3E%3Cpath d='M76-38 114 0 76 38 38 0z'/%3E%3Cpath d='M0 38 38 76 0 114-38 76z'/%3E%3Cpath d='M76 38 114 76 76 114 38 76z'/%3E%3C/g%3E%3Cpath d='M0 38 38 0 76 38 38 76z' fill='none' stroke='%23fff' stroke-opacity='.14' stroke-width='1' stroke-dasharray='3 3'/%3E%3C/svg%3E") 0 0 / 15mm 15mm, var(--berry); }
+  /* ponytail: no positioned or clipped boxes in the text flow: Chrome paints those last, which puts their text last for an ATS */
+  header { border-bottom: 1.7mm solid var(--gum); box-shadow: 0 1.7mm 0 var(--lime); }
+  h1 { font: 800 36pt/.95 var(--display); letter-spacing: -.035em; color: var(--paper); }
+  .role { font: 700 12pt/1.3 var(--display); margin-top: 2.5mm; }
+  .contact { margin-top: 3mm; font-size: 9pt; line-height: 1.65; }
+  .contact a { color: inherit; text-decoration: none; }
+  .qr { grid-row: 1 / span 3; grid-column: 2; align-self: start; width: 29mm; padding: 6mm 3mm 3mm; text-align: center; position: relative; rotate: 3deg;
+    background: var(--gum-hi); color: var(--berry); border-radius: 9mm 9mm 2mm 2mm; font: 700 7.5pt/1.25 var(--sans); box-shadow: 0 3mm 6mm -3mm oklch(0 0 0 / .45); }
+  .qr::before { content: ""; position: absolute; top: 2mm; left: 50%; width: 2.6mm; height: 2.6mm; translate: -50% 0; border-radius: 50%; background: var(--berry); box-shadow: 0 0 0 .8mm oklch(0.85 0.05 60); }
+  .qr .code { display: grid; place-items: center; width: 21mm; height: 21mm; margin: 0 auto 1.6mm; border: 1pt dashed var(--soft); color: var(--soft); font-weight: 500; font-size: 7pt; }
+  .qr .code img { width: 100%; height: 100%; display: block; }
+
+  /* ---------- stat tags: the four numbers a reader keeps ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin-top: 2.5mm; }
+  h2.first { margin-top: 7mm; }
+  /* swing tags: rounded card with a punched hole drawn in the background */
+  .stat { --c: var(--gum-hi); --h: var(--berry); padding: 5.5mm 3.5mm 3mm; border-radius: 4mm 4mm 2.5mm 2.5mm;
+    background: radial-gradient(circle at 50% 2.5mm, var(--h) .9mm, transparent 1mm), var(--c); }
+  .stat:nth-child(1) { --c: var(--hot); color: var(--paper); }
+  .stat:nth-child(2) { --c: var(--lime); }
+  .stat:nth-child(4) { --c: var(--berry); --h: var(--gum-hi); color: var(--gum-hi); }
+  .stat b { display: block; font: 800 21pt/1 var(--display); letter-spacing: -.04em; }
+  .stat span { display: block; margin-top: 1.2mm; font-size: 8pt; line-height: 1.3; font-weight: 500; }
+
+  /* ---------- client logos ---------- */
+  .clients { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3mm 4mm; margin-top: 5mm; padding: 3.5mm 0; border-block: 1pt dashed oklch(0.27 0.09 350 / .3); }
+  .clients img { height: var(--h, 6mm); width: auto; display: block; }
+
+  h2 { font: 800 12pt/1.2 var(--display); letter-spacing: -.01em; margin: 5mm 0 2mm; display: flex; align-items: center; gap: 2.5mm; }
+  h2::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 .8mm var(--gum); flex: none; }
+  ul { padding-left: 4.5mm; }
+  li { margin-top: 1.1mm; padding-left: 1mm; }
+  li::marker { color: var(--hot); }
+  b { font-weight: 700; }
+
+  .job { margin-top: 3.2mm; break-inside: avoid; display: grid; grid-template-columns: 11mm 1fr; gap: 0 3mm; }
+  .job > img { width: 11mm; height: auto; margin-top: .6mm; }
+  .job h3 { font: 700 10.3pt/1.3 var(--sans); }
+  .job .meta { font-size: 9pt; color: var(--soft); font-weight: 500; }
+  .gap { background: oklch(0.97 0.12 100); color: var(--berry); outline: 1pt dashed oklch(0.6 0.12 80); padding: 0 1mm; }
+  .cols { columns: 2; column-gap: 8mm; }
+  .cols p { break-inside: avoid; margin-bottom: 1.4mm; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <h1>Sarah Webb</h1>
+    <p class="role">Senior Project and Campaign Manager</p>
+    <p class="contact">Bookham, Surrey | 07711 795190 | <a href="mailto:sarahrosewebb@aol.co.uk">sarahrosewebb@aol.co.uk</a><br>
+      LinkedIn: <a href="https://www.linkedin.com/in/sarah-webb-5b05751a5/">linkedin.com/in/sarah-webb-5b05751a5</a> | Portfolio: <span class="gap">URL to come</span><br>
+      Notice period: 2 months</p>
+    <!-- ponytail: QR placeholder until the portfolio URL exists; swap .code's text for an <img> of the QR -->
+    <div class="qr" aria-hidden="true"><div class="code">QR to come</div>Scan for my portfolio</div>
+  </header>
+
+  <div class="body">
+    <h2 class="first">Career highlights</h2>
+    <div class="stats">
+      <p class="stat"><b>+154%</b><span>clicks in month one after rebuilding Lloyds Banking Group's campaigns</span></p>
+      <p class="stat"><b>£2.5m+</b><span>portfolio of projects managed in a single year</span></p>
+      <p class="stat"><b>100%</b><span>client retention, with renewals at higher rates</span></p>
+      <p class="stat"><b>Top 2</b><span>accounts at Enhance Media, BAE Systems and RAC, both led by me</span></p>
+    </div>
+
+    <div class="clients" aria-hidden="true">
+      <img src="logos/harrods.png" alt="" style="--h: 5.6mm">
+      <img src="logos/john-lewis.png" alt="" style="--h: 4mm">
+      <img src="logos/nestle.png" alt="" style="--h: 7mm">
+      <img src="logos/virgin-media-o2.png" alt="" style="--h: 6.6mm">
+      <img src="logos/lloyds-banking-group.png" alt="" style="--h: 5.6mm">
+      <img src="logos/rac.png" alt="" style="--h: 4.6mm">
+      <img src="logos/bae-systems.png" alt="" style="--h: 3.6mm">
+      <img src="logos/pokerstars.png" alt="" style="--h: 4.4mm">
+    </div>
+
+    <section>
+      <h2>Profile</h2>
+      <p>Senior project and campaign manager with seven years taking campaigns from brief to results for brands including Harrods, John Lewis, Nestlé, Virgin Media O2, Lloyds Banking Group, RAC and BAE Systems. I lead the two largest client accounts at Enhance Media, have retained every client I manage, and grow them: renewals at higher rates, new briefs and new parts of the business. I'm now looking to run launches and campaigns for a fashion or beauty brand.</p>
+    </section>
+
+    <section>
+      <h2>Key results</h2>
+      <ul>
+        <li><b>Lloyds Banking Group:</b> rebuilt their recruitment campaigns for new hiring goals. Clicks rose 154% and cost per acquisition fell 28% in the first month.</li>
+        <li><b>RAC:</b> turned around an unhappy account. Fixed internal process and planning, showed the client was getting 25 to 30% more than they paid for, and renewed them for another year at a higher rate.</li>
+        <li><b>Harrods:</b> project managed beauty recruitment for Drybar across five locations and for H Beauty in Glasgow. 55 applications from Google Search at about £48 each.</li>
+        <li><b>Product launch:</b> project managed the launch of Enhance Media's new AI audit product. Built the full launch list with the technical director, ran daily priority calls across all the teams involved, kept every deadline and schedule on track, and reviewed the audit from the client's point of view. BAE Systems was the first client, and the launch plan is now the template for future audits.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Commercial</h2>
+      <ul>
+        <li><b>Renewals at higher rates:</b> Lloyds Banking Group and RAC both renewed at a higher rate. BAE Systems renewed for another year. 100% client retention across every account I manage.</li>
+        <li><b>Account growth:</b> opened up brand new parts of Lloyds Banking Group's business (my client for more than four years). Beyond the tech division we started with, we now run campaigns for Lloyds Living and Lloyds Wealth. Moved them from quarterly to twice-yearly sign-offs.</li>
+        <li><b>Upsell:</b> turned a Lloyds Banking Group business review into a campaign refresh and a bigger management fee. When they asked to cut reporting costs, replaced the old reports with a one-page dashboard and a monthly insights report, both paid for.</li>
+        <li><b>Pricing the real work:</b> put the real tasks into RAC's project plans, which showed we were delivering 25 to 30% more than the contract covered. That set the higher rate at renewal.</li>
+        <li><b>Protecting margin:</b> spotted that the digital services tax Google and Meta add to ad spend was missing from client budgets, which had pushed an account over budget. Wrote a process that builds it into every budget plan and budget check, with a simple way to work out what to claim back. Now used across the team, so budgets are accurate from day one and the agency no longer covers the overspend.</li>
+        <li><b>Commercial ownership:</b> write the proposals, statements of work and renewals for my accounts, and managed a £2.5m+ portfolio of projects in a single year.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="job">
+        <img src="logos/enhance-media.png" alt="">
+        <div>
+          <h3>Senior Client Services Manager, Enhance Media</h3>
+          <p class="meta">Aug 2026 to present</p>
+          <ul>
+            <li>Lead Enhance Media's two largest client accounts, BAE Systems and RAC, alongside Lloyds Banking Group.</li>
+            <li>Own proposals, renewals, statements of work, client meetings and business reviews.</li>
+            <li>Agree priorities and timelines with clients, and plan the work with the delivery teams so deadlines hold.</li>
+            <li>Mentor the project managers. Other client services managers come to me with PPC, process and briefing questions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <img src="logos/enhance-media.png" alt="">
+        <div>
+          <h3>Senior Project Manager, Enhance Media</h3>
+          <p class="meta">Oct 2025 to Jul 2026</p>
+          <ul>
+            <li>Ran projects across paid search, SEO, analytics, research, AI and web, on time and on budget.</li>
+            <li>Planned and prioritised work with teams across Enhance Media, and helped win renewals.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <img src="logos/enhance-media.png" alt="">
+        <div>
+          <h3>Project Manager, Enhance Media</h3>
+          <p class="meta">Jun 2022 to Oct 2025</p>
+          <ul>
+            <li>Delivered digital marketing projects for a wide mix of clients, from first brief to sign-off, including Harrods' Drybar and H Beauty recruitment campaigns.</li>
+            <li>Kept client stakeholders up to date at every stage.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <img src="logos/two-associates.png" alt="">
+        <div>
+          <h3>Marketing Executive, Two Associates</h3>
+          <p class="meta">Dec 2019 to Jun 2022</p>
+          <ul>
+            <li>Ran projects for asset management clients across EMEA, APAC, Benelux and the US: social posts, looping videos, email campaigns, page builds and web rollouts.</li>
+            <li>Set budgets, ran cost wash-ups and trained new starters.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="cols">
+        <p><b>Planning and delivery:</b> campaign and launch planning, scoping, proposals, statements of work, timelines and prioritisation, budgets and media spend, process writing.</p>
+        <p><b>Clients and teams:</b> stakeholder management, client renewals, upselling, business reviews, mentoring, working with clients' creative agencies and cross-team delivery.</p>
+        <p><b>Channels and services:</b> paid search, paid social, email, web, SEO, analytics, AI audits.</p>
+        <p><b>Tools:</b> Monday.com, Airtable, Jira, Trello, Salesforce, Marketo, Mailchimp, Canva, WordPress (Kurtosys, Elementor), Excel.</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
